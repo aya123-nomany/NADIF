@@ -1,0 +1,36 @@
+{
+  "auth": {
+    "login_success": {
+      "user": {
+        "id": "u1",
+        "email": "citizen@nadif.ma",
+        "firstName": "Ahmed",
+        "lastName": "Benali",
+        "role": "CITIZEN",
+        "points": 1250
+      },
+      "token": "eyJhbGciOiJIUzI1..."
+    }
+  },
+  "reports": {
+    "create_report": {
+      "id": "r1",
+      "userId": "u1",
+      "type": "Garbage Overflow",
+      "latitude": 33.5731,
+      "longitude": -7.5898,
+      "status": "PENDING",
+      "urgency": 3,
+      "createdAt": "2024-05-20T10:00:00Z"
+    }
+  },
+  "bins": {
+    "status": {
+      "id": "b1",
+      "macAddress": "AA:BB:CC:DD:EE",
+      "fillLevel": 85.5,
+      "batteryLevel": 92.0,
+      "status": "ONLINE"
+    }
+  }
+}

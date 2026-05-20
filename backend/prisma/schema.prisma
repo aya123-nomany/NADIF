@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String         @id @default(uuid())
+  email           String         @unique
+  password        String
+  firstName       String
+  lastName        String
+  role            String         @default("CITIZEN") // "CITIZEN", "AGENT", "ADMIN"
+  phone           String?
+  points          Int            @default(0)
+  reports         Report[]
+  assignedTasks   Report[]       @relation("AgentTasks")
+  userCoupons     UserCoupon[]
+  createdAt       DateTime       @default(now())
+}
+
+model Report {
+  id             String        @id @default(uuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id])
+  type           String        // "Overflow", "Illegal Dumping", etc.
+  description    String?
+  latitude       Float
+  longitude      Float
+  imageUrl       String?
+  status         String        @default("PENDING") // "PENDING", "IN_PROGRESS", "RESOLVED"
+  urgency        Int           @default(1)
+  assignedToId   String?
+  assignedTo     User?         @relation("AgentTasks", fields: [assignedToId], references: [id])
+  createdAt      DateTime      @default(now())
+}
+
+model SmartBin {
+  id             String       @id @default(uuid())
+  locationName   String
+  latitude       Float
+  longitude      Float
+  fillLevel      Float        @default(0.0) // 0 to 100%
+  batteryLevel   Float        @default(100.0)
+  status         String       @default("ONLINE")
+  lastPing       DateTime     @default(now())
+}
+
+model Reward {
+  id          String      @id @default(uuid())
+  title       String
+  partner     String      // "Marjane", "CTM", etc.
+  pointsCost  Int
+  imageUrl    String?
+  description String?
+  coupons     Coupon[]
+}
+
+model Coupon {
+  id          String       @id @default(uuid())
+  rewardId    String
+  reward      Reward       @relation(fields: [rewardId], references: [id])
+  code        String       @unique
+  isRedeemed  Boolean      @default(false)
+  userCoupons UserCoupon[]
+}
+
+model UserCoupon {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  couponId  String
+  coupon    Coupon   @relation(fields: [couponId], references: [id])
+  earnedAt  DateTime @default(now())
+}

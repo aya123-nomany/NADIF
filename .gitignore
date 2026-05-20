@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js & React Build outputs
+.next/
+out/
+dist/
+build/
+web-build/
+
+# IDE / Editor folders and files
+.idea/
+.vscode/
+*.suo
+*.ntvsca
+*.njsproj
+*.sln
+*.sw?
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs and Debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.metro-health-check*
+
+# Environment and Secret files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Expo / Flutter / Dart Tools
+.expo/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+/mobile/ios/
+/mobile/android/
+/mobile/windows/
+/mobile/macos/
+/mobile/linux/
+
+# Other
+*.tsbuildinfo
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
